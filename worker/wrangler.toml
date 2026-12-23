@@ -9,4 +9,4 @@ compatibility_date = "2025-01-01"
 # Для продакшена лучше указать точный origin GitHub Pages:
 #   ALLOWED_ORIGINS = "https://m4xjk3.github.io"
 [vars]
-ALLOWED_ORIGINS = "*"
+ALLOWED_ORIGINS = "https://m4xjk3.github.io"
