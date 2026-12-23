@@ -1,0 +1,12 @@
+name = "dota-handshakes-api"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Секрет STEAM_API_KEY НЕ хранится здесь. Задай его командой:
+#   npx wrangler secret put STEAM_API_KEY
+#
+# Разрешённые origins для CORS (через запятую) или "*" для всех.
+# Для продакшена лучше указать точный origin GitHub Pages:
+#   ALLOWED_ORIGINS = "https://m4xjk3.github.io"
+[vars]
+ALLOWED_ORIGINS = "*"

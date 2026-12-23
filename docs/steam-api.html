@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Подключение Steam API — Dota 2 Handshakes</title>
+  <meta name="description" content="Как подключить реальные рукопожатия через Steam Web API и Cloudflare Worker для сайта Dota 2 Handshakes.">
+  <meta name="theme-color" content="#0c0a0e">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
+  <style>
+    :root { --bg:#0c0a0e; --panel:#171119; --border:rgba(255,255,255,.09); --text:#f5f1f2; --muted:#a59ba3; --red:#ff4d4d; --orange:#ff9a52; --gold:#ffc35c; --steam:#66c0f4; --green:#54d68a; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:radial-gradient(650px 420px at 0 0, rgba(220,38,38,.2), transparent 65%), var(--bg); color:var(--text); font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif; line-height:1.65; }
+    a { color:var(--orange); }
+    .wrap { width:min(900px, calc(100% - 32px)); margin:0 auto; padding:28px 0 64px; }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:34px; }
+    .brand { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-weight:900; letter-spacing:.08em; font-size:13px; }
+    .brand img { width:38px; height:38px; border-radius:11px; }
+    .back { display:inline-flex; align-items:center; gap:7px; padding:9px 14px; border:1px solid var(--border); border-radius:11px; background:rgba(255,255,255,.04); color:var(--text); text-decoration:none; font-size:13px; font-weight:700; }
+    h1 { margin:0; font-size:clamp(30px,5vw,46px); line-height:1.05; letter-spacing:-.035em; font-weight:900; }
+    .lead { margin:14px 0 0; color:var(--muted); font-size:16px; max-width:720px; }
+    h2 { margin:38px 0 12px; font-size:23px; letter-spacing:-.02em; }
+    h3 { margin:22px 0 8px; font-size:17px; }
+    p { margin:10px 0; color:#d6cdd4; }
+    .kicker { color:var(--red); font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:22px 0; }
+    .card { padding:16px; border:1px solid var(--border); border-radius:15px; background:linear-gradient(160deg,rgba(32,23,36,.85),rgba(18,13,21,.92)); }
+    .card strong { display:block; font-size:14px; margin-bottom:4px; }
+    .card span { color:var(--muted); font-size:12.5px; }
+    .panel { margin:18px 0; padding:20px; border:1px solid var(--border); border-radius:18px; background:linear-gradient(160deg,rgba(32,23,36,.78),rgba(18,13,21,.92)); }
+    .step { display:flex; gap:13px; margin:18px 0; }
+    .step__num { flex:0 0 auto; width:32px; height:32px; display:grid; place-items:center; border-radius:10px; background:rgba(255,77,77,.14); border:1px solid rgba(255,77,77,.3); color:#ff9b96; font-weight:900; font-size:14px; }
+    .step h3 { margin:2px 0 4px; }
+    .step p { margin:4px 0; color:var(--muted); font-size:14px; }
+    code { padding:2px 6px; border-radius:6px; background:rgba(255,255,255,.08); color:#ffe4c0; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.9em; }
+    pre { margin:12px 0; padding:14px 16px; border-radius:13px; border:1px solid var(--border); background:#0a080c; overflow-x:auto; font-size:13px; line-height:1.55; }
+    pre code { padding:0; background:none; color:#e8dce2; font-size:inherit; }
+    table { width:100%; border-collapse:collapse; margin:12px 0; font-size:13.5px; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.07em; }
+    .warn { padding:14px 16px; border-radius:13px; border:1px solid rgba(255,195,92,.25); background:rgba(255,195,92,.07); color:#e2cfb0; font-size:13.5px; }
+    .warn strong { color:var(--gold); }
+    .ok { color:var(--green); }
+    .footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+    @media (max-width:700px) { .cards { grid-template-columns:1fr; } .top { flex-wrap:wrap; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="../index.html"><img src="../assets/img/logo.svg" alt="">DOTA 2 HANDSHAKES</a>
+      <a class="back" href="../index.html#handshakes">← К рукопожатиям</a>
+    </div>
+
+    <div class="kicker">Инструкция</div>
+    <h1>Реальные рукопожатия через Steam API</h1>
+    <p class="lead">GitHub Pages — статический хостинг, поэтому ключ Steam нельзя держать в браузере. В репозитории уже готов Cloudflare Worker: он прячет ключ, добавляет CORS и ищет кратчайшую цепочку друзей алгоритмом BFS.</p>
+
+    <div class="cards">
+      <div class="card"><strong>Браузер</strong><span>GitHub Pages, каталог, демо-граф, вызов API</span></div>
+      <div class="card"><strong>Cloudflare Worker</strong><span>секретный STEAM_API_KEY, CORS, кэш, BFS</span></div>
+      <div class="card"><strong>Steam Web API</strong><span>GetFriendList, GetPlayerSummaries, ResolveVanityURL</span></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-top:0">Что такое рукопожатие</h3>
+      <p><strong>0</strong> — ты и есть цель. <strong>1</strong> — цель у тебя в друзьях Steam. <strong>2</strong> — у вас общий друг. <strong>N</strong> — кратчайшая цепочка из N рёбер графа друзей.</p>
+      <p>Список друзей цели не нужен: BFS идёт от твоего SteamID, поэтому достаточно публичных списков друзей у тебя и у промежуточных звеньев.</p>
+    </div>
+
+    <h2>Подключение за 3 шага</h2>
+
+    <div class="step">
+      <div class="step__num">1</div>
+      <div>
+        <h3>Получи бесплатный Steam Web API key</h3>
+        <p>Открой <a href="https://steamcommunity.com/dev/apikey" target="_blank" rel="noopener noreferrer">steamcommunity.com/dev/apikey</a>, войди в Steam и скопируй ключ. Домен для теста — <code>localhost</code> или <code>dota-handshakes.workers.dev</code>.</p>
+        <div class="warn"><strong>Важно:</strong> не вставляй ключ в <code>config.js</code> и не коммить его в git — только в секрет Worker.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step__num">2</div>
+      <div>
+        <h3>Задеплой Cloudflare Worker</h3>
+        <p>Нужен Node.js 18+ и бесплатный аккаунт Cloudflare (карта не требуется).</p>
+<pre><code>cd worker
+npm install
+npx wrangler login
+npx wrangler secret put STEAM_API_KEY
+# вставь ключ из шага 1
+
+npx wrangler deploy</code></pre>
+        <p>Wrangler выведет URL вида <code>https://dota-handshakes-api.твой-субдомен.workers.dev</code>. Проверь:</p>
+<pre><code>curl https://dota-handshakes-api.твой-субдомен.workers.dev/health
+# {"ok":true,"service":"dota-handshakes-api","configured":true,...}</code></pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step__num">3</div>
+      <div>
+        <h3>Пропиши URL в config.js</h3>
+<pre><code>window.DOTA_HANDSHAKE_CONFIG = {
+  apiBase: "https://dota-handshakes-api.твой-субдомен.workers.dev",
+  repoUrl: "https://github.com/m4xjk3/dota-handshakes",
+  siteUrl: "https://m4xjk3.github.io/dota-handshakes/"
+};</code></pre>
+        <p>Закоммить и запушь в <code>main</code> — GitHub Pages обновится автоматически. Во вкладке «Steam API» появится реальный расчёт.</p>
+      </div>
+    </div>
+
+    <h2>Проверка API вручную</h2>
+<pre><code># от SteamID64
+curl "https://dota-handshakes-api.твой-субдомен.workers.dev/api/handshake?from=76561198050048063&amp;to=76561198281846390&amp;maxDepth=3"
+
+# от vanity-имени
+curl "https://dota-handshakes-api.твой-субдомен.workers.dev/api/handshake?vanity=stray228&amp;to=76561198281846390"</code></pre>
+<pre><code>{
+  "ok": true,
+  "distance": 2,
+  "path": [
+    { "steamid": "76561198050048063", "persona": "Dread", "avatar": "https://..." },
+    { "steamid": "7656119...", "persona": "Общий друг", "avatar": "https://..." },
+    { "steamid": "76561198281846390", "persona": "Yatoro", "avatar": "https://..." }
+  ]
+}</code></pre>
+
+    <h2>Параметры и ошибки</h2>
+    <table>
+      <thead><tr><th>Параметр</th><th>По умолчанию</th><th>Описание</th></tr></thead>
+      <tbody>
+        <tr><td><code>from</code></td><td>—</td><td>SteamID64 (17 цифр, начинается с <code>7656119</code>)</td></tr>
+        <tr><td><code>vanity</code></td><td>—</td><td>Vanity-имя из <code>steamcommunity.com/id/...</code> (альтернатива <code>from</code>)</td></tr>
+        <tr><td><code>to</code></td><td>—</td><td>SteamID64 цели (обязательно)</td></tr>
+        <tr><td><code>maxDepth</code></td><td>3</td><td>Максимум рукопожатий (1–4)</td></tr>
+        <tr><td><code>maxVisited</code></td><td>35</td><td>Сколько узлов-друзей раскрывать (1–44)</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th>HTTP</th><th>Код</th><th>Что значит</th></tr></thead>
+      <tbody>
+        <tr><td>400</td><td><code>BAD_REQUEST</code></td><td>Неверный формат SteamID / vanity / нет параметров</td></tr>
+        <tr><td>403</td><td><code>FRIENDS_PRIVATE</code></td><td>Список друзей закрыт приватностью Steam</td></tr>
+        <tr><td>404</td><td><code>PROFILE_NOT_FOUND</code></td><td>Steam не нашёл профиль</td></tr>
+        <tr><td>404</td><td><code>NO_PATH</code></td><td>Цепочка не найдена за указанную глубину</td></tr>
+        <tr><td>429</td><td><code>RATE_LIMIT</code></td><td>Steam временно ограничил запросы</td></tr>
+        <tr><td>503</td><td><code>NOT_CONFIGURED</code></td><td>В Worker не задан <code>STEAM_API_KEY</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Ограничения</h2>
+    <div class="panel">
+      <p><strong>Приватность.</strong> <code>ISteamUser/GetFriendList</code> возвращает друзей только при открытом списке друзей. Скрытые промежуточные звенья пропускаются, стартовый аккаунт с закрытым списком даёт <code>FRIENDS_PRIVATE</code>.</p>
+      <p><strong>Лимит бесплатного Worker.</strong> 50 исходящих subrequest'ов на запуск. Поэтому по умолчанию <code>maxDepth=3</code> и <code>maxVisited=35</code>. Ответы Steam кэшируются через <code>cf.cacheTtl</code>. Для больших глубин понадобится платный план, KV-кэш или собственный граф.</p>
+      <p><strong>Цепочка может не найтись.</strong> Это нормально, если общий друг скрыт или цепочка длиннее лимита. Для демонстрации всегда остаётся «Демо-граф».</p>
+      <p><strong>Публичный продакшен.</strong> Добавь rate limiting / Turnstile и по желанию Steam OpenID вместо ручного ввода SteamID: редирект на <code>steamcommunity.com/openid/login</code> и проверка <code>check_authentication</code> на стороне Worker.</p>
+    </div>
+
+    <div class="footer">
+      Полная версия инструкции в Markdown: <a href="https://github.com/m4xjk3/dota-handshakes/blob/main/docs/STEAM_API.md" target="_blank" rel="noopener noreferrer">docs/STEAM_API.md на GitHub</a>.
+      Проект не связан с Valve Corporation.
+    </div>
+  </div>
+</body>
+</html>

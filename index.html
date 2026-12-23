@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dota 2 Handshakes — рукопожатия со стримерами и про-игроками</title>
+  <meta name="description" content="Неофициальный фан-сайт: каталог про-игроков и стримеров Dota 2 со ссылками на Steam и визуализатор рукопожатий через Steam API.">
+  <meta name="theme-color" content="#0c0a0e">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Dota 2 Handshakes — теория рукопожатий">
+  <meta property="og:description" content="Сколько рукопожатий отделяет тебя от стримера или про-игрока Dota 2? Каталог со ссылками на Steam и калькулятор цепочек.">
+  <meta property="og:image" content="assets/img/logo.svg">
+  <meta property="og:url" content="https://m4xjk3.github.io/dota-handshakes/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="bg-glow bg-glow--one" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--two" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Dota 2 Handshakes — на главную">
+        <img class="brand__logo" src="assets/img/logo.svg" width="40" height="40" alt="">
+        <span class="brand__text">
+          <span class="brand__title">DOTA 2</span>
+          <span class="brand__subtitle">HANDSHAKES</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#catalog">Каталог</a>
+        <a href="#handshakes">Рукопожатия</a>
+        <a href="#how">Как это работает</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="headerSearchBtn" type="button" aria-label="Поиск по каталогу" title="Поиск">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m21 21-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <a class="icon-btn" id="repoLink" href="https://github.com/m4xjk3/dota-handshakes" target="_blank" rel="noopener noreferrer" aria-label="Исходный код на GitHub" title="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <div class="eyebrow"><span class="eyebrow__dot"></span> Dota 2 · неофициальный фан-проект</div>
+          <h1 class="hero__title">Теория <span>рукопожатий</span> Dota 2</h1>
+          <p class="hero__lead">
+            Узнай, сколько связей отделяет тебя от любимого стримера или про-игрока,
+            и изучи каталог легенд Dota 2 с прямыми ссылками на Steam, Twitch и YouTube.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#handshakes">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 9-12h-7l1-8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              Рассчитать рукопожатия
+            </a>
+            <a class="btn btn--ghost" href="#catalog">Смотреть каталог</a>
+          </div>
+          <dl class="hero__stats" id="heroStats">
+            <div class="stat"><dt>Персон</dt><dd id="statPeople">—</dd></div>
+            <div class="stat"><dt>Про-игроков</dt><dd id="statPros">—</dd></div>
+            <div class="stat"><dt>Стримеров</dt><dd id="statStreamers">—</dd></div>
+            <div class="stat"><dt>Связей в демо-графе</dt><dd id="statEdges">—</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="chain-card">
+            <div class="chain-card__top">
+              <span class="chain-card__label">Цепочка рукопожатий</span>
+              <span class="live-pill"><span></span> демо</span>
+            </div>
+            <div class="chain-demo">
+              <div class="chain-demo__node">
+                <span class="avatar avatar--you">ТЫ</span>
+                <div><strong>Твой Steam</strong><small>старт цепочки</small></div>
+              </div>
+              <div class="chain-demo__line"><span>1</span></div>
+              <div class="chain-demo__node">
+                <span class="avatar avatar--red">D</span>
+                <div><strong>Dread</strong><small>стример</small></div>
+              </div>
+              <div class="chain-demo__line"><span>2</span></div>
+              <div class="chain-demo__node">
+                <span class="avatar avatar--orange">X</span>
+                <div><strong>XBOCT</strong><small>стример · ex-pro</small></div>
+              </div>
+              <div class="chain-demo__line"><span>3</span></div>
+              <div class="chain-demo__node">
+                <span class="avatar avatar--gold">Y</span>
+                <div><strong>Yatoro</strong><small>Team Spirit</small></div>
+              </div>
+            </div>
+            <div class="chain-card__bottom">
+              <span class="chain-result"><strong>3</strong> рукопожатия</span>
+              <span>через Steam-друзей</span>
+            </div>
+          </div>
+          <div class="float-chip float-chip--top">PRO · TI winner</div>
+          <div class="float-chip float-chip--bottom">Steam OpenID</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="section__kicker">Каталог</div>
+            <h2 class="section__title">Про-игроки и стримеры</h2>
+            <p class="section__desc">Никнеймы, команды, роли и ссылки на Steam и контент. Поиск работает по нику, имени, команде и стране.</p>
+          </div>
+          <div class="catalog-counter" id="catalogCounter">Загрузка…</div>
+        </div>
+
+        <div class="catalog-toolbar">
+          <label class="search-field" for="catalogSearch">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m21 21-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="catalogSearch" type="search" placeholder="Найти игрока, стримера или команду…" autocomplete="off">
+          </label>
+          <div class="filter-tabs" id="typeFilters" role="group" aria-label="Тип персоны">
+            <button type="button" class="filter-tab is-active" data-type="all">Все</button>
+            <button type="button" class="filter-tab" data-type="pro">Про-игроки</button>
+            <button type="button" class="filter-tab" data-type="streamer">Стримеры</button>
+          </div>
+          <label class="select-field select-field--compact" for="roleFilter">
+            <span class="sr-only">Фильтр по роли</span>
+            <select id="roleFilter">
+              <option value="all">Все роли</option>
+              <option value="carry">Керри</option>
+              <option value="mid">Мидер</option>
+              <option value="offlane">Оффлейнер</option>
+              <option value="support">Саппорт</option>
+              <option value="stream">Стрим / каст</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="people-grid" id="peopleGrid" aria-live="polite"></div>
+        <div class="empty-state" id="catalogEmpty" hidden>
+          <div class="empty-state__icon">∅</div>
+          <h3>Ничего не найдено</h3>
+          <p>Попробуй другой запрос или сбрось фильтры.</p>
+          <button type="button" class="btn btn--small btn--ghost" id="resetFilters">Сбросить фильтры</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="handshakes">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="section__kicker">Калькулятор</div>
+            <h2 class="section__title">Сколько рукопожатий до цели?</h2>
+            <p class="section__desc">1 рукопожатие — прямая дружба в Steam. 2 — через одного общего друга. Цепочка ищется поиском в ширину (BFS).</p>
+          </div>
+          <div class="mode-badge" id="modeBadge"><span></span> Демо-режим</div>
+        </div>
+
+        <div class="handshake-layout">
+          <div class="panel handshake-form-panel">
+            <div class="mode-switch" role="tablist" aria-label="Режим расчёта">
+              <button type="button" class="mode-switch__btn is-active" id="demoTab" role="tab" aria-selected="true" aria-controls="demoForm">Демо-граф</button>
+              <button type="button" class="mode-switch__btn" id="apiTab" role="tab" aria-selected="false" aria-controls="apiForm">Steam API</button>
+            </div>
+
+            <form id="demoForm" class="h-form" autocomplete="off">
+              <div class="form-row">
+                <label class="field">
+                  <span class="field__label">От кого</span>
+                  <select id="demoFrom" required></select>
+                </label>
+                <label class="field">
+                  <span class="field__label">До кого</span>
+                  <select id="demoTo" required></select>
+                </label>
+              </div>
+              <p class="form-hint">Демо-граф построен на публичных связях: тиммейты, стримерская сцена, кастеры. Это не реальный список друзей Steam.</p>
+              <button class="btn btn--primary btn--wide" type="submit">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Найти цепочку
+              </button>
+            </form>
+
+            <form id="apiForm" class="h-form" autocomplete="off" hidden>
+              <div class="api-callout" id="apiNotConfigured">
+                <strong>Steam API пока не подключён.</strong>
+                <p>Сайт статический (GitHub Pages), поэтому ключ Steam нельзя хранить в браузере. Задеплой бесплатный Cloudflare Worker из папки <code>worker/</code>, укажи его URL в <code>config.js</code> — и здесь появится реальный расчёт по друзьям Steam.</p>
+                <a class="text-link" href="docs/steam-api.html">Инструкция по подключению Steam API →</a>
+              </div>
+              <label class="field">
+                <span class="field__label">Твой Steam ID или ссылка на профиль</span>
+                <input id="apiFrom" type="text" inputmode="url" placeholder="76561198… или https://steamcommunity.com/id/…" disabled>
+              </label>
+              <label class="field">
+                <span class="field__label">Цель из каталога</span>
+                <select id="apiTo" disabled></select>
+              </label>
+              <button class="btn btn--primary btn--wide" type="submit" id="apiSubmit" disabled>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Рассчитать через Steam
+              </button>
+            </form>
+
+            <div class="quick-routes" id="quickRoutes">
+              <span class="quick-routes__label">Популярные маршруты:</span>
+              <div class="quick-routes__list" id="quickRoutesList"></div>
+            </div>
+          </div>
+
+          <div class="panel result-panel" id="resultPanel">
+            <div class="result-empty" id="resultEmpty">
+              <div class="result-empty__icon">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 11 3 7l4-4m10 14 4 4-4 4M3 7h13a5 5 0 0 1 0 10H8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3>Цепочка появится здесь</h3>
+              <p>Выбери старт и цель в демо-режиме или подключи Steam API, чтобы посчитать рукопожатия от своего аккаунта.</p>
+            </div>
+            <div class="result-content" id="resultContent" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="section__kicker">Как это работает</div>
+            <h2 class="section__title">Три шага до рукопожатия</h2>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-card__num">01</span>
+            <h3>Выбираешь цель</h3>
+            <p>Открываешь карточку стримера или про-игрока в каталоге и нажимаешь «Рукопожатия» — цель автоматически подставится в калькулятор.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-card__num">02</span>
+            <h3>Указываешь свой Steam</h3>
+            <p>Вставляешь ссылку на профиль или SteamID64. Бэкенд через Steam Web API получает список друзей и ищет кратчайшую цепочку до цели.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-card__num">03</span>
+            <h3>Получаешь цепочку</h3>
+            <p>Сайт строит маршрут «ты → друг → друг друга → … → цель» и показывает количество рукопожатий. Чем меньше шагов — тем ближе легенда.</p>
+          </article>
+        </div>
+
+        <div class="api-banner">
+          <div class="api-banner__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 3 6v6c0 5.2 3.8 8.4 9 10 5.2-1.6 9-4.8 9-10V6l-9-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="api-banner__text">
+            <h3>Хочешь реальные рукопожатия через Steam API?</h3>
+            <p>В проекте уже есть готовый Cloudflare Worker: он хранит Steam API key на сервере, резолвит vanity-ссылки, тянет друзей через <code>ISteamUser/GetFriendList</code> и ищет кратчайший путь. Нужно только получить бесплатный Steam Web API key и задеплоить воркер.</p>
+          </div>
+          <a class="btn btn--ghost" href="docs/steam-api.html">Открыть инструкцию</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/img/logo.svg" width="32" height="32" alt="">
+        <div>
+          <strong>Dota 2 Handshakes</strong>
+          <span>Фанатский проект о теории рукопожатий</span>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        Не связан с Valve Corporation. Dota 2, Steam и логотипы Valve являются товарными знаками Valve Corporation.
+        Данные о киберспортсменах собраны из открытых источников (Liquipedia) и могут быть неактуальны.
+      </p>
+      <div class="footer-links">
+        <a href="#catalog">Каталог</a>
+        <a href="#handshakes">Рукопожатия</a>
+        <a href="docs/steam-api.html">Steam API</a>
+        <a href="https://github.com/m4xjk3/dota-handshakes" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/handshakes.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
