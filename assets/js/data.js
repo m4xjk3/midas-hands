@@ -837,29 +837,6 @@ window.DOTA_DATA = {
       "telegram": "https://t.me/coomanfuntg"
     },
     {
-      "id": "zitraks",
-      "nick": "Zitraks",
-      "name": "Алексей Ищенко",
-      "country": "RU",
-      "countryName": "Россия",
-      "team": "",
-      "type": "streamer",
-      "roles": [
-        "stream",
-        "carry"
-      ],
-      "tags": [
-        "ex-pro",
-        "стример"
-      ],
-      "aliases": [],
-      "steamId": "76561198093823908",
-      "steamUrl": "https://steamcommunity.com/profiles/76561198093823908",
-      "twitch": "https://www.twitch.tv/zitraks",
-      "youtube": "",
-      "telegram": "https://t.me/zitrakstw"
-    },
-    {
       "id": "v1lat",
       "nick": "v1lat",
       "name": "Віталій Миколайович Волочай",
@@ -1017,6 +994,55 @@ window.DOTA_DATA = {
       "twitch": "https://www.twitch.tv/420jenkins",
       "youtube": "https://www.youtube.com/@JenkinsClips69",
       "telegram": ""
+    },
+    {
+      "id": "nix",
+      "nick": "Nix",
+      "name": "Александр Левин",
+      "country": "RU",
+      "countryName": "Россия",
+      "team": "",
+      "type": "streamer",
+      "roles": [
+        "stream"
+      ],
+      "tags": [
+        "Стример",
+        "ex-pro"
+      ],
+      "aliases": [
+        "Nix Dota"
+      ],
+      "steamId": "",
+      "steamUrl": "",
+      "twitch": "https://www.twitch.tv/nix_dota",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "alohadance",
+      "nick": "ALOHADANCE",
+      "name": "Илья Коробкин",
+      "country": "UA",
+      "countryName": "Украина",
+      "team": "",
+      "type": "streamer",
+      "roles": [
+        "stream",
+        "support"
+      ],
+      "tags": [
+        "Стример",
+        "ex-pro"
+      ],
+      "aliases": [
+        "Aloha"
+      ],
+      "steamId": "",
+      "steamUrl": "",
+      "twitch": "https://www.twitch.tv/alohadance",
+      "youtube": "",
+      "telegram": ""
     }
   ],
   "demoEdges": [
@@ -1159,14 +1185,6 @@ window.DOTA_DATA = {
     [
       "stray228",
       "cooman"
-    ],
-    [
-      "stray228",
-      "zitraks"
-    ],
-    [
-      "cooman",
-      "zitraks"
     ],
     [
       "dendi",
@@ -1379,6 +1397,18 @@ window.DOTA_DATA = {
     [
       "gorgc",
       "v1lat"
+    ],
+    [
+      "nix",
+      "alohadance"
+    ],
+    [
+      "nix",
+      "stray228"
+    ],
+    [
+      "alohadance",
+      "dendi"
     ]
   ]
 };
