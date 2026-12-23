@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -40,6 +40,10 @@
       </nav>
 
       <div class="header-actions">
+        <div class="language-switch" role="group" aria-label="Language">
+          <button type="button" data-language="en" aria-label="English">EN</button>
+          <button type="button" data-language="ru" aria-label="Русский">RU</button>
+        </div>
         <button class="icon-btn" id="headerSearchBtn" type="button" aria-label="Поиск по каталогу" title="Поиск">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m21 21-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
@@ -299,6 +303,7 @@
   <script src="assets/js/data.js"></script>
   <script src="assets/js/handshakes.js"></script>
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/language.js"></script>
   <script>
     document.addEventListener('click', function (event) {
       if (!event.target.closest('button')) return;
