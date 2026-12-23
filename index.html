@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dota 2 Handshakes — рукопожатия со стримерами и про-игроками</title>
+  <title>Midas Hands — рукопожатия в мире Dota 2</title>
   <meta name="description" content="Неофициальный фан-сайт: каталог про-игроков и стримеров Dota 2 со ссылками на Steam и визуализатор рукопожатий через Steam API.">
-  <meta name="theme-color" content="#0c0a0e">
+  <meta name="theme-color" content="#100d08">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Dota 2 Handshakes — теория рукопожатий">
+  <meta property="og:title" content="Midas Hands — теория рукопожатий Dota 2">
   <meta property="og:description" content="Сколько рукопожатий отделяет тебя от стримера или про-игрока Dota 2? Каталог со ссылками на Steam и калькулятор цепочек.">
   <meta property="og:image" content="assets/img/logo.svg">
   <meta property="og:url" content="https://m4xjk3.github.io/dota-handshakes/">
@@ -22,11 +22,11 @@
 
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Dota 2 Handshakes — на главную">
+      <a class="brand" href="#top" aria-label="Midas Hands — на главную">
         <img class="brand__logo" src="assets/img/logo.svg" width="40" height="40" alt="">
         <span class="brand__text">
-          <span class="brand__title">DOTA 2</span>
-          <span class="brand__subtitle">HANDSHAKES</span>
+          <span class="brand__title">MIDAS</span>
+          <span class="brand__subtitle">HANDS</span>
         </span>
       </a>
 
@@ -52,7 +52,7 @@
       <div class="container hero__inner">
         <div class="hero__content">
           <div class="eyebrow"><span class="eyebrow__dot"></span> Dota 2 · неофициальный фан-проект</div>
-          <h1 class="hero__title">Теория <span>рукопожатий</span> Dota 2</h1>
+          <h1 class="hero__title">Midas <span>Hands</span></h1>
           <p class="hero__lead">
             Узнай, сколько связей отделяет тебя от любимого стримера или про-игрока,
             и изучи каталог легенд Dota 2 с прямыми ссылками на Steam, Twitch и YouTube.
@@ -275,7 +275,7 @@
       <div class="footer-brand">
         <img src="assets/img/logo.svg" width="32" height="32" alt="">
         <div>
-          <strong>Dota 2 Handshakes</strong>
+          <strong>Midas Hands</strong>
           <span>Фанатский проект о теории рукопожатий</span>
         </div>
       </div>
@@ -296,5 +296,25 @@
   <script src="assets/js/data.js"></script>
   <script src="assets/js/handshakes.js"></script>
   <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener('click', function (event) {
+      if (!event.target.closest('button')) return;
+      var AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      var audio = new AudioContext();
+      var oscillator = audio.createOscillator();
+      var gain = audio.createGain();
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(980, audio.currentTime);
+      oscillator.frequency.exponentialRampToValueAtTime(1450, audio.currentTime + 0.08);
+      gain.gain.setValueAtTime(0.08, audio.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.16);
+      oscillator.connect(gain);
+      gain.connect(audio.destination);
+      oscillator.start();
+      oscillator.stop(audio.currentTime + 0.16);
+      oscillator.onended = function () { audio.close(); };
+    });
+  </script>
 </body>
 </html>
