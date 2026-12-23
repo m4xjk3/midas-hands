@@ -196,6 +196,8 @@ async function getFriendList(steamId, env, ctx) {
     throw httpError('RATE_LIMIT', 'Steam Web API временно ограничил запросы. Попробуй через минуту.', 429);
   }
   if (response.status === 401 || response.status === 403) {
+    const body = await response.text().catch(() => '');
+    console.warn('GetFriendList non-ok', steamId, response.status, body.slice(0, 300));
     throw httpError('FRIENDS_PRIVATE', 'Список друзей этого профиля закрыт. Открой «Друзья» в настройках приватности Steam.', 403);
   }
   if (response.status === 400 || response.status === 404) {
